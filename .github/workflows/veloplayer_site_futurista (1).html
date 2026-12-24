@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<meta name="description" content="VeloPlayer — entretenimento, tecnologia e uma experiência moderna em um só lugar.">
+<title>VeloPlayer — A TV do futuro</title>
+<style>
+:root{
+ --bg:#050b14;--bg2:#081321;--panel:#0c1a2a;--panel2:#10243a;
+ --blue:#168bff;--blue2:#075bd1;--cyan:#54d8ff;--green:#38e6a3;
+ --white:#f4f8ff;--muted:#9aacc2;--line:rgba(111,171,230,.16);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,11,20,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-weight:950;font-size:1.25rem;letter-spacing:.13em}.logo b{color:var(--blue)}.logo i{font-style:normal;color:var(--green)}
+.links{display:flex;gap:26px;color:#b7c7da;font-size:.9rem}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:11px;font-weight:850;background:linear-gradient(110deg,var(--blue),var(--blue2));box-shadow:0 9px 32px rgba(22,139,255,.25);transition:.2s;border:1px solid rgba(130,203,255,.25)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.green{background:linear-gradient(110deg,#20d995,#0a9f78);color:#03150f;box-shadow:0 9px 30px rgba(56,230,163,.18)}
+.btn.ghost{background:rgba(255,255,255,.035);box-shadow:none;border:1px solid var(--line);color:#dcecff}
+.hero{position:relative;overflow:hidden;padding:94px 0 86px;background:radial-gradient(ellipse at 78% 38%,rgba(0,119,255,.25),transparent 39%),radial-gradient(ellipse at 15% 15%,rgba(56,230,163,.08),transparent 32%),linear-gradient(180deg,#071321,#050b14)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(94,163,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(94,163,230,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:56px;z-index:1}
+.tag{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:.76rem;letter-spacing:.18em;font-weight:900;text-transform:uppercase}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 16px var(--green)}
+h1{font-size:clamp(3rem,6.6vw,5.8rem);line-height:.96;letter-spacing:-.065em;margin:20px 0 22px;font-weight:950}
+.shine{background:linear-gradient(100deg,#fff 3%,#8fd8ff 48%,#238cff 78%,#42e8b0);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:#aebed1;max-width:580px;margin:0 0 29px}.actions{display:flex;flex-wrap:wrap;gap:13px}
+.micro{font-size:.78rem;color:#748aa4;margin-top:16px}
+.device{position:relative;padding:12px;border-radius:25px;background:linear-gradient(145deg,rgba(77,164,255,.42),rgba(28,67,105,.13));border:1px solid rgba(105,183,255,.35);box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 55px rgba(16,124,255,.12);transform:perspective(1000px) rotateY(-5deg) rotateX(2deg)}
+.device-inner{border-radius:17px;min-height:370px;padding:22px;background:radial-gradient(circle at 85% 5%,rgba(18,126,255,.25),transparent 35%),linear-gradient(145deg,#0d2035,#07111d);overflow:hidden}
+.mock-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;color:#b9cce2;font-size:.72rem;letter-spacing:.12em}
+.mock-brand{font-weight:950;color:white;font-size:.95rem}.mock-brand span{color:var(--blue)}
+.mock-main{padding:22px 0 17px}.mock-main small{color:var(--green);font-weight:850;letter-spacing:.14em}.mock-main strong{display:block;font-size:1.75rem;line-height:1.12;margin-top:8px;max-width:300px}
+.mock-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px}.mock-row b{font-size:.82rem}.mock-row span{font-size:.68rem;color:var(--cyan)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:105px;border-radius:10px;padding:10px;display:flex;align-items:end;font-size:.69rem;font-weight:900;letter-spacing:.06em;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#1b69a7,#0b1b2c)}
+.tile:nth-child(2){background:linear-gradient(145deg,#285b81,#111d31)}.tile:nth-child(3){background:linear-gradient(145deg,#176d67,#102a32)}
+.tile:nth-child(4){background:linear-gradient(145deg,#5a3b7d,#1a1a36)}.tile:nth-child(5){background:linear-gradient(145deg,#9b5734,#39202a)}.tile:nth-child(6){background:linear-gradient(145deg,#315b9a,#121f3d)}
+.float-chip{position:absolute;right:-16px;bottom:28px;background:#0d2031;border:1px solid rgba(56,230,163,.38);border-radius:12px;padding:11px 15px;color:#caffeb;font-size:.76rem;font-weight:850;box-shadow:0 15px 35px #0008}
+section{padding:78px 0}.heading{text-align:center;max-width:720px;margin:0 auto 42px}.eyebrow{font-size:.74rem;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:900}
+h2{font-size:clamp(2rem,4.3vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}.heading p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{padding:24px;border-radius:17px;background:linear-gradient(145deg,rgba(16,36,58,.94),rgba(9,22,36,.96));border:1px solid var(--line);transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(48,151,255,.42)}
+.icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;color:var(--cyan);background:rgba(22,139,255,.14);font-size:1.25rem;margin-bottom:17px}
+.card h3{margin:0 0 7px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.91rem}
+.darkband{background:linear-gradient(110deg,rgba(11,65,119,.25),rgba(7,19,32,.5));border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.bullets{display:grid;gap:14px;margin:24px 0}.bullet{display:flex;gap:12px;color:#dce9f7}.bullet span{color:var(--green);font-weight:950}
+.download-panel{padding:32px;border-radius:22px;background:radial-gradient(circle at 100% 0,rgba(22,139,255,.25),transparent 45%),linear-gradient(145deg,#10253c,#091522);border:1px solid rgba(76,164,255,.3);box-shadow:0 22px 65px rgba(0,0,0,.24)}
+.download-panel .bigicon{font-size:2rem;color:var(--green)}.download-panel h3{font-size:1.65rem;margin:8px 0}.download-panel p{color:var(--muted)}
+.download-panel .btn{width:100%;margin-top:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.num{font-size:1.5rem;font-weight:950;color:var(--blue)}.step h3{margin:8px 0 5px}.step p{margin:0;color:var(--muted);font-size:.9rem}
+.faq{max-width:820px;margin:auto;display:grid;gap:11px}.faq details{padding:18px 20px;border:1px solid var(--line);background:var(--panel);border-radius:13px}.faq summary{font-weight:800;cursor:pointer}.faq details p{color:var(--muted);margin:12px 0 0}
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(13,111,220,.22),transparent 60%)}
+.cta p{max-width:650px;margin:0 auto 25px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:27px 0;color:#8498af;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:820px){.links{display:none}.hero-grid,.two{grid-template-columns:1fr;gap:38px}.device{max-width:560px;width:100%;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:72px 0}}
+@media(max-width:540px){.container{width:calc(100% - 30px)}.nav{height:66px}.logo{font-size:1.05rem}.nav>.btn{padding:10px 13px;font-size:.82rem}.hero{padding:59px 0}.actions .btn{width:100%}.device-inner{min-height:330px;padding:17px}.tile{height:82px}.float-chip{right:-4px;bottom:15px}.grid,.steps{grid-template-columns:1fr}section{padding:60px 0}.foot{display:block}.foot span{display:block;margin:5px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="#">VELO<span>PLAYER</span><i>®</i></a>
+  <nav class="links"><a href="#experiencia">Experiência</a><a href="#recursos">Recursos</a><a href="#baixar">Baixar</a><a href="#revendas">Revendas</a></nav>
+  <a class="btn" href="https://shre.ink/veloplayer1" target="_blank" rel="noopener">Baixar agora ↗</a>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="tag"><span class="pulse"></span> Entretenimento em outra dimensão</div>
+   <h1>SUA TV.<br>SUA EXPERIÊNCIA.<br><span class="shine">SEU VELOPLAYER.</span></h1>
+   <p class="lead">Uma plataforma de entretenimento com visual moderno, navegação intuitiva e recursos pensados para deixar tudo mais simples.</p>
+   <div class="actions">
+    <a class="btn green" href="https://shre.ink/veloplayer1" target="_blank" rel="noopener">↓ &nbsp; BAIXAR VELOPLAYER</a>
+    <a class="btn ghost" href="#experiencia">Conhecer a plataforma</a>
+   </div>
+   <p class="micro">Acesse o link de download e confira as instruções de instalação e compatibilidade.</p>
+  </div>
+  <div class="device">
+   <div class="device-inner">
+    <div class="mock-top"><div class="mock-brand">VELO<span>PLAYER</span></div><div>HOME&nbsp; • &nbsp;BUSCAR&nbsp; • &nbsp;FAVORITOS</div></div>
+    <div class="mock-main"><small>UMA NOVA FORMA DE EXPLORAR</small><strong>Seu entretenimento em um só lugar.</strong></div>
+    <div class="mock-row"><b>Explore por categoria</b><span>VER CATÁLOGO →</span></div>
+    <div class="tiles"><div class="tile">AO VIVO</div><div class="tile">FILMES</div><div class="tile">SÉRIES</div><div class="tile">DESTAQUES</div><div class="tile">4K / UHD</div><div class="tile">FAVORITOS</div></div>
+   </div>
+   <div class="float-chip">✦ TECNOLOGIA VELOPLAYER</div>
+  </div>
+ </div>
+</section>
+
+<section id="experiencia">
+ <div class="container">
+  <div class="heading"><div class="eyebrow">Conheça a experiência</div><h2>Tudo organizado.<br><span class="shine">Do seu jeito.</span></h2><p>Uma interface desenvolvida para facilitar a navegação e ajudar você a encontrar o que procura.</p></div>
+  <div class="grid">
+   <article class="card"><div class="icon">▤</div><h3>Catálogo organizado</h3><p>Explore as categorias disponíveis com uma apresentação clara e intuitiva.</p></article>
+   <article class="card"><div class="icon">⌕</div><h3>Busca inteligente</h3><p>Encontre conteúdos com mais facilidade usando o recurso de pesquisa.</p></article>
+   <article class="card"><div class="icon">♡</div><h3>Seus favoritos</h3><p>Tenha seus conteúdos preferidos reunidos para acessar com praticidade.</p></article>
+   <article class="card"><div class="icon">▣</div><h3>Canais ao vivo</h3><p>Acesse a área de canais ao vivo disponibilizados no serviço.</p></article>
+   <article class="card"><div class="icon">▶</div><h3>Filmes e séries</h3><p>Descubra as opções de filmes e séries disponíveis no catálogo.</p></article>
+   <article class="card"><div class="icon">✧</div><h3>Experiência moderna</h3><p>Design tecnológico com foco em usabilidade e organização.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="darkband" id="recursos">
+ <div class="container two">
+  <div><div class="eyebrow">Tecnologia e praticidade</div><h2>Uma plataforma feita para acompanhar você.</h2><p class="muted">O VeloPlayer combina recursos de navegação e organização em uma experiência digital. Confira a compatibilidade do seu aparelho antes de instalar.</p>
+   <div class="bullets"><div class="bullet"><span>✓</span> Interface intuitiva e categorias organizadas.</div><div class="bullet"><span>✓</span> Pesquisa e lista de favoritos.</div><div class="bullet"><span>✓</span> Acesso às funcionalidades disponíveis no seu plano.</div></div>
+   <a class="btn ghost" href="https://shre.ink/veloplayer1" target="_blank" rel="noopener">Acessar download ↗</a>
+  </div>
+  <div class="download-panel" id="baixar">
+   <div class="bigicon">⇩</div><div class="eyebrow">Download oficial</div><h3>Leve o VeloPlayer com você.</h3>
+   <p>Use o botão abaixo para acessar o link de download da plataforma. Siga as instruções apresentadas na página de destino.</p>
+   <a class="btn green" href="https://shre.ink/veloplayer1" target="_blank" rel="noopener">BAIXAR A PLATAFORMA ↗</a>
+   <p style="font-size:.76rem;margin-bottom:0">Link informado: shre.ink/veloplayer1</p>
+  </div>
+ </div>
+</section>
+
+<section id="revendas">
+ <div class="container">
+  <div class="heading"><div class="eyebrow">Expansão VeloPlayer</div><h2>Quer fazer parte do crescimento?</h2><p>Tem interesse em conhecer oportunidades de filial ou revenda? Entre em contato para receber informações sobre disponibilidade e condições.</p></div>
+  <div class="steps">
+   <div class="step"><div class="num">01</div><h3>Conheça</h3><p>Explore a plataforma e entenda a experiência VeloPlayer.</p></div>
+   <div class="step"><div class="num">02</div><h3>Converse</h3><p>Apresente seu interesse à equipe e tire suas dúvidas.</p></div>
+   <div class="step"><div class="num">03</div><h3>Consulte</h3><p>Verifique os critérios e a disponibilidade do programa comercial.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="heading"><div class="eyebrow">Central de dúvidas</div><h2>Perguntas frequentes</h2></div>
+  <div class="faq">
+   <details><summary>Onde faço o download?</summary><p>Clique em qualquer botão “Baixar VeloPlayer” nesta página para acessar o link informado pela equipe.</p></details>
+   <details><summary>O VeloPlayer funciona em qualquer aparelho?</summary><p>A compatibilidade varia conforme o dispositivo e a versão do aplicativo. Confira as orientações no link de download.</p></details>
+   <details><summary>Como conheço planos e condições?</summary><p>Entre em contato com a equipe para consultar planos, disponibilidade, condições e suporte.</p></details>
+   <details><summary>Como faço para saber sobre revendas?</summary><p>Entre em contato e informe que deseja receber informações sobre o programa de revendas e filiais.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="contato">
+ <div class="container"><div class="eyebrow">O próximo passo é seu</div><h2>Descubra o <span class="shine">VeloPlayer.</span></h2><p>Acesse o link, conheça a plataforma e confira as instruções para começar.</p><a class="btn green" href="https://shre.ink/veloplayer1" target="_blank" rel="noopener">↓ &nbsp; BAIXAR AGORA</a></div>
+</section>
+</main>
+<footer><div class="container foot"><span><strong style="color:#f4f8ff;letter-spacing:.12em">VELOPLAYER</strong> — A TV do futuro.</span><span>© <span id="year"></span> VeloPlayer. Todos os direitos reservados.</span></div><div class="container" style="margin-top:12px;font-size:.74rem">A disponibilidade de conteúdos, recursos e compatibilidade depende do serviço, do plano e do dispositivo. Utilize apenas conteúdos disponibilizados com as autorizações e licenças aplicáveis.</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>
